@@ -1,5 +1,3 @@
-# How things were
-
 In this section you can find some descriptions and saved texts that
 described how things were before. They are no longer true, since that
 quirk, magic or bad coding is gone. But it is kept here as an archive

@@ -1,0 +1,15 @@
+The `c-xref` proper can do the following things:
+
+  - create cross-referencing data
+  - HTML-ify sources with cross references in links
+  - answering to an editors requests for navigation
+  - perform refactoring operations
+  - generate structure fill macros
+
+One might suppose that the first two points was the initial purpose of
+what the original `Xrefactory` was based upon. Once that was in place
+the other followed, and were basically only bolted on top without much
+re-architecting the C sources.
+
+What we'd like to do is partition the project into separate parts,
+each having a clear usage.
