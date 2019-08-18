@@ -1,0 +1,91 @@
+## Bootstrapping
+
+### Rationale
+
+_c-xref_ uses a load of structures, and lists of them, that need to be
+created and initialized in a lot of places (such as the parsers). To
+make this somewhat manageable, _c-xref_ itself parses the strucures
+and generates macros that can be used to fill them with one call.
+
+_c-xref_ is also bootstrapped into reading in a lot of predefined
+header files to get system definitions as "preloaded
+definitions".
+
+NOTE: Why this pre-loading is necessary, I don't exactly know. It
+might be an optimization. In any case it creates an extra complexity
+building and maintaining and to the structure of _c-xref_.
+
+### Mechanism
+
+The bootstrapping uses _c-xref_'s own capability to parse C-code and
+parse those structures and spit out filling macros, and some other
+stuff.
+
+This is done using options like `-task_regime_generate' which prints a
+lot of data structures on the standard output which is then fed into
+generated versions of _strFill_, _strTdef_(no longer exists) and
+_enumTxt_ by the Makefile.
+
+The process starts with building a _c-xref.bs_ executable from checked
+in sources. This compile uses a BOOTSTRAP define that causes some
+header files to include pre-generated versions of the generated files
+(currently _strFill.bs.h_ and _enumTxt.bs.h_) which should work in all
+environments.
+d
+NOTE: if you change the name of a field in a structure that is subject
+to FILL-generation you will need to manually update the
+_strFill.bs.h_, but a "make cleaner all" will show you where those are.
+
+After the _c-xref.bs_ has been built, it is used to generate _strFill_
+and _enumTxt_ which might include specific structures for the current
+environment.
+
+HOWEVER: if FILL macros are used for structures which are different on
+some platforms, say a FILE structure, that FILL macro will have
+difference number of arguments, so I'm not sure how smart this "smart"
+generation technique actually is.
+
+TODO: Investigate alternative approaches to this generate "regime",
+perhaps move to a "class"-oriented structure with initialization
+functions for each "class" instead of macros.
+
+### Compiler defines
+
+In _options.h_ there are a number of definitions which somehow are
+sent to the compiler/preprocessor or used so that standard settings
+are the same as if a program will be compiled using the standard
+compiler on the platform. At this point I don't know exactly how this
+conversion from C declarations to compile time definitions is done,
+maybe just entered as symbols in one of the many symboltables?
+
+Typical examples include "__linux" but also on some platforms things
+like "fpos_t=long".
+
+I've implemented a mechanism that uses "gcc -E -mD" to print out and
+catch all compiler defines in `compiler_defines.h`. This was necessary
+because of such definitions on Darwin which where not in the
+"pre-programmed" ones.
+
+TODO?: As this is a more general approach it should possibly
+completely replace the "programmed" ones in `options.c`?
+
+### Include paths
+
+Also in _options.h_ some standard-like include paths are added, but
+there is a better attempt in _getAndProcessGccOptions()_ which uses
+the compiler/preprocessor itself to figure out those paths.
+
+TODO?: This is much better and should really be the only way, I think.
+
+### Problems
+
+Since at bootstrap there must exist FILL-macros with the correct field
+names this strategy is an obstacle to cleaning up the code since every
+field is referenced in the FILL macros. When a field (in a structure
+which *are* filled using the FILL macro) changes name, this will make
+initial compilation impossible until the names of that field is also
+changed in the `strFill.bs.h` file.
+
+One way to handle this is of course to use `c-xrefactory` itself and
+rename fields. This requires that the project settings also include a
+pass with BOOTSTRAP set.
