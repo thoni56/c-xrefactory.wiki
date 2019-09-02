@@ -1,5 +1,5 @@
 This code is using very old C style with a separate proto.h where all
-prototypes for all externally visible functions are placed.
+prototypes for all externally visible functions were placed.
 
 Definitions are all over the place and it is hard to see where data is
 actually declared. This must change into module-oriented

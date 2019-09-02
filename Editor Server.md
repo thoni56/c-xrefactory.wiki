@@ -48,3 +48,30 @@ FINDINGS:
 - c-xref-server-call-refactoring-task in c-xref.el
 
 TODO: create some examples and tests for this context.
+
+DONE: test/read_xrefs is a simple interaction with the server.
+
+### Communication Protocol
+
+The editor server is started using the appropriate command line option
+and then it keeps the communication over stdin/stdout open.
+
+The editor part sends command line options to the server, which looks
+something like (from the read_xrefs test case):
+
+    -encoding=european -olcxpush -urldirect  "-preload" "<file>" "-olmark=0" "-olcursor=6" "<file>" -xrefrc ".c-xrefrc" -p "<project>" -user 1
+    end-of-options
+
+In this case the "-olcxpush" is the operative command which results in
+the following output
+
+    <goto>
+     <position-lc line=1 col=4 len=66>CURDIR/single_int1.c</position-lc>
+    </goto>
+
+As we can see from this interaction, the server will handle (all?)
+input as a command line and manage the options as if it was a command
+line invocation.
+
+This explains the intricate interactions between the main program and
+the option handling.
