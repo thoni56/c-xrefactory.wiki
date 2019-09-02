@@ -75,3 +75,9 @@ line invocation.
 
 This explains the intricate interactions between the main program and
 the option handling.
+
+The reason behind this might be that a user of the editor might be
+editing files on multiple projects at once, so every
+interrogation/operation needs to clearly set the context of that
+operation, which is what a user would do with the command line
+options.
