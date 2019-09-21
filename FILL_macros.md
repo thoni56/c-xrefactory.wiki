@@ -13,3 +13,14 @@ mention the extra bootstrap step.
 I just discovered the compound literals of C99. And I'll experiment
 with replacing the FILL macros with compound literals assignments
 instead.
+
+    FILL_symbolList(memb, pdd, NULL);
+
+could become (I think):
+
+    memb = (SymbolList){.d = pdd, .next = NULL};
+
+
+If successful, it would be much better, since we could probably get
+rid of the bootstrap, but primarily it would be more explicit about
+which fields are actually necessary to set.
