@@ -81,3 +81,8 @@ editing files on multiple projects at once, so every
 interrogation/operation needs to clearly set the context of that
 operation, which is what a user would do with the command line
 options.
+
+### Naming
+
+It seems that all on-line editing server functions have an `olcx` prefix,
+"On-Line C-Xrefactory", maybe...
