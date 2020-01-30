@@ -82,7 +82,23 @@ interrogation/operation needs to clearly set the context of that
 operation, which is what a user would do with the command line
 options.
 
-### Naming
+### Debugging the protocol
+
+There is a "pipe spy" in `tests/sandboxed_emacs`. You can build the spy using
+
+    make spy
+
+and then start a sandboxed Emacs which invokes the spy using
+
+    make
+
+The spy will log the communication between Emacs and the *real* `c-xref` (`src/c-xref`)
+in log files in `/tmp`.
+
+NOTE that Emacs will invoke several instanced of what it believes in the real `c-xref` so
+there will be several log files to inspect.
+
+### OLCX Naming
 
 It seems that all on-line editing server functions have an `olcx` prefix,
 "On-Line C-Xrefactory", maybe...
