@@ -49,7 +49,7 @@ FINDINGS:
 
 TODO: create some examples and tests for this context.
 
-DONE: test/read_xrefs is a simple interaction with the server.
+DONE: test/read_xrefs is a simple interaction with the server. (Which doesn't really work at this point.)
 
 ### Communication Protocol
 
