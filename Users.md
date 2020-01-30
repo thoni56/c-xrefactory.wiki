@@ -1,5 +1,3 @@
-# Users
-
 There is an option called `-user` which Emacs sets to the frame-id. To me that indicates that the concept is that for each frame you create you get a different "user" with the `c-xref` server that you (Emacs) created.
 
 The jedit adapter seems to do something similar:
