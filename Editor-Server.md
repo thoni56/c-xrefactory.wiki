@@ -92,6 +92,9 @@ and then start a sandboxed Emacs which invokes the spy using
 
     make
 
+This Emacs will be sandboxed to use its own .emacs-files and have HOME set to this
+directory.
+
 The spy will log the communication between Emacs and the *real* `c-xref` (`src/c-xref`)
 in log files in `/tmp`.
 
