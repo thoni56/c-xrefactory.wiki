@@ -95,7 +95,7 @@ and then start a sandboxed Emacs which invokes the spy using
 The spy will log the communication between Emacs and the *real* `c-xref` (`src/c-xref`)
 in log files in `/tmp`.
 
-NOTE that Emacs will invoke several instanced of what it believes in the real `c-xref` so
+NOTE that Emacs will invoke several instanced of what it believes is the real `c-xref` so
 there will be several log files to inspect.
 
 ### OLCX Naming
