@@ -2,7 +2,7 @@ There are multiple levels of memory management.
 
 - Why is this required (possibly because of the long running server
 model)?
-- Exactly how this memory is allocated?
+- Exactly how is this memory is allocated?
 - Why handle this allocation in disparate spaces?
 - Why does not standard malloc()/free() suffice?
 
