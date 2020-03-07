@@ -13,14 +13,19 @@ point. Tag data?
 
 There seems to be a number of semi-static areas in which various kinds of data can be allocated:
 ````
-char tmpMemory[SIZE_TMP_MEM];
-char memory[SIZE_workMemory];
-char ppmMemory[SIZE_ppmMemory];
-char mbMemory[SIZE_mbMemory];
-char ftMemory[SIZE_ftMemory];
-int ftMemoryi = 0;
-char tmpWorkMemory[SIZE_tmpWorkMemory];
-int tmpWorkMemoryi = 0;
+extern S_memory *cxMemory;
+extern char tmpMemory[SIZE_TMP_MEM];
+extern char memory[SIZE_workMemory];
+extern char tmpWorkMemory[SIZE_tmpWorkMemory];
+extern int tmpWorkMemoryi;
+extern char ppmMemory[SIZE_ppmMemory];
+extern int ppmMemoryi;
+extern char ftMemory[SIZE_ftMemory];
+extern int ftMemoryi;
+extern int olcxMemoryAllocatedBytes;
+extern jmp_buf s_memoryResize;
+extern char mbMemory[SIZE_mbMemory];
+extern int mbMemoryi;
 ````
 The details of the use of the various areas has to be investigated.
 
