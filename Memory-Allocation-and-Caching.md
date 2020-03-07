@@ -63,8 +63,6 @@ head.h:#define OLCX_ALLOC(p,t) OLCX_ALLOCC(p,1,t)
 head.h:#define ED_ALLOC(p,t) ED_ALLOCC(p,1,t)
 memory.h:#define SM_ALLOC(mem,p,t) {SM_ALLOCC(mem,p,1,t);}
 memory.h:#define DM_ALLOC(mem,p,t) {DM_ALLOCC(mem,p,1,t);}
-memory.h:#define CHECK_ALLOC(p, n) {\
-memory.h:#define CHECK_ALLOC(p, n) {}
 misc.h:#define XX_ALLOC(p,t)           {p = (t*) stackMemoryAlloc(sizeof(t)); }
 yylex.c:#define MB_ALLOC(p,t)           {SM_ALLOC(mbMemory,p,t);}
 ````
