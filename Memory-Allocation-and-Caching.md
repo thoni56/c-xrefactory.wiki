@@ -54,15 +54,19 @@ this aspect.
 Here are all the `*_ALLOCC()` functions:
 
 ````
-head.h 157:#define PP_ALLOCC(p,n,t)        {SM_ALLOCC(ppmMemory,p,n,t);}
-head.h 164:#define CF_ALLOCC(p,n,t)        {SM_ALLOCC(ppmMemory,p,n,t);}
-head.h 171:#define CX_ALLOCC(p,n,t)        {DM_ALLOCC(cxMemory,p,n,t);}
-head.h 176:#define FT_ALLOCC(p,n,t)        {SM_ALLOCC(ftMemory,p,n,t);}
-head.h 181:#define OPT_ALLOCC(p,n,t)       {DM_ALLOCC(((S_memory*)&s_opt.pendingMemory),p,n,t);}
-memmac.h 21:#define SM_ALLOCC(mem,p,n,t) {\
-memmac.h 32:#define SM_ALLOC(mem,p,t) {SM_ALLOCC(mem,p,1,t);}
-memmac.h 55:#define DM_ALLOCC(mem,p,n,type) {\
-memmac.h 65:#define DM_ALLOC(mem,p,t) {DM_ALLOCC(mem,p,1,t);}
+head.h:#define PP_ALLOC(p,t)           {SM_ALLOC(ppmMemory,p,t);}
+head.h:#define CF_ALLOC(p,t)           {SM_ALLOC(ppmMemory,p,t);}
+head.h:#define CX_ALLOC(p,t)           {DM_ALLOC(cxMemory,p,t);}
+head.h:#define FT_ALLOC(p,t)           {SM_ALLOC(ftMemory,p,t);}
+head.h:#define OPT_ALLOC(p,t)          {DM_ALLOC(((S_memory*)&s_opt.pendingMemory),p,t);}
+head.h:#define OLCX_ALLOC(p,t) OLCX_ALLOCC(p,1,t)
+head.h:#define ED_ALLOC(p,t) ED_ALLOCC(p,1,t)
+memory.h:#define SM_ALLOC(mem,p,t) {SM_ALLOCC(mem,p,1,t);}
+memory.h:#define DM_ALLOC(mem,p,t) {DM_ALLOCC(mem,p,1,t);}
+memory.h:#define CHECK_ALLOC(p, n) {\
+memory.h:#define CHECK_ALLOC(p, n) {}
+misc.h:#define XX_ALLOC(p,t)           {p = (t*) stackMemoryAlloc(sizeof(t)); }
+yylex.c:#define MB_ALLOC(p,t)           {SM_ALLOC(mbMemory,p,t);}
 ````
 
 This also seems to indicate that each type of memory is either dynamic or static and handled either as an
