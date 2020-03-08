@@ -18,5 +18,5 @@ When the editor decides to do a refactoring, it starts another `c-xref` process.
 
 # Buffers
 
-There is some magical buffer management happening inside of `c-xref` which is not clear to me at this point.
+There is some magical buffer management happening inside of `c-xref` which is not clear to me at this point. Basically it looks like the editor-side tries to keep the server in sync with which buffers are opened with what file...
 
