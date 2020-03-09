@@ -3,11 +3,28 @@ the server, _c-xref_ and the editor part, at this point only emacs:en
 are supported so that's implemented in the env/emacs-packages. (The
 jEdit source is now also resurrected, but it is completely untested.)
 
+# Interaction
+
+The initial invocation of the edit server creates a process with which
+communication is over stdin/stdout using a protocol which from the editor
+is basically a version of the command line options.
+
+When the editor has delivered all information to the server it sends 'end-of-option'
+as a command and the edit server processes whatever it has and responds with '<sync>'
+which means that the editor can fetch the result in the file it named as the output file
+using the '-o' option.
+
+For some interactions the editor starts a completely new and fresh `c-xref` process...
+
 ## Protocol
 
 Communication between the editor and the server is performed using
 text through standard input/output to/from _c-xref_. The protocol is
 defined in src/protocol.tc and must match env/emacs/c-xrefprotocol.el.
+
+The definition of the protocol only caters for the server->editor part,
+the editor->server part consists of command lines resembling the command
+line options and arguments, and actually is handled by the same code.
 
 NOTE: I find it strange that the macros for C define static variables for
 these PROTOCOL_ITEMs in every C unit that includes _protocol.h_.
@@ -25,19 +42,6 @@ NOTE: there is now some Makefile trickery that ensures that these two
 are in sync.
 
 TODO: Create tests that exercise the protocol, both directions.
-
-# Interaction
-
-The initial invocation of the edit server creates a process with which
-communication is over stdin/stdout using a protocol which from the editor
-is basically a version of the command line options.
-
-When the editor has delivered all information to the server it sends 'end-of-option'
-as a command and the edit server processes whatever it has and responds with '<sync>'
-which means that the editor can fetch the result in the file it named as the output file
-using the '-o' option.
-
-For some interactions the editor starts a completely new and fresh `c-xref` process...
 
 ## Invocation of server
 
