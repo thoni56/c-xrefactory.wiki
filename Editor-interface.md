@@ -10,13 +10,23 @@ When the server has finished the command and placed the output in the output fil
 
 The editor can then pick the result from the output file and do what it need to do.
 
-# Refactoring
+# Invocations
+
+The editor invokes a new `c-xref` process for the following cases:
+
+## Refactoring
 
 When the editor decides to do a refactoring, it starts another `c-xref` process. There is some unclear and intricate interaction here, e.g. if you just call `c-xref` with a `-refactory` operation, you might get an error saying
 
      internal check 'buf' is not valid in 'refactory.c:661'
 
+## Create project
+
+When a `c-xref` function is executed in the editor and there is no project covering that file, an interactive "create project" session is started, which is run be a separate `c-xref` process.
+
 # Buffers
 
 There is some magical buffer management happening inside of `c-xref` which is not clear to me at this point. Basically it looks like the editor-side tries to keep the server in sync with which buffers are opened with what file...
+
+At this point I suspect that `-preload <file1> <file2>` means copy `<file1>` into `<file2>` and set up a "buffer" describing that file.
 
