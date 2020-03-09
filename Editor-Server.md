@@ -3,7 +3,7 @@ the server, _c-xref_ and the editor part, at this point only emacs:en
 are supported so that's implemented in the env/emacs-packages. (The
 jEdit source is now also resurrected, but it is completely untested.)
 
-### Protocol
+## Protocol
 
 Communication between the editor and the server is performed using
 text through standard input/output to/from _c-xref_. The protocol is
@@ -26,7 +26,20 @@ are in sync.
 
 TODO: Create tests that exercise the protocol, both directions.
 
-### Invocation of server
+# Interaction
+
+The initial invocation of the edit server creates a process with which
+communication is over stdin/stdout using a protocol which from the editor
+is basically a version of the command line options.
+
+When the editor has delivered all information to the server it sends 'end-of-option'
+as a command and the edit server processes whatever it has and responds with '<sync>'
+which means that the editor can fetch the result in the file it named as the output file
+using the '-o' option.
+
+For some interactions the editor starts a completely new and fresh `c-xref` process...
+
+## Invocation of server
 
 It is at this point a bit unclear how the server calls actually
 work. It seems like the editor fires up a server and keeps talking
@@ -51,7 +64,7 @@ TODO: create some examples and tests for this context.
 
 DONE: test/read_xrefs is a simple interaction with the server. (Which doesn't really work at this point.)
 
-### Communication Protocol
+## Communication Protocol
 
 The editor server is started using the appropriate command line option
 and then it keeps the communication over stdin/stdout open.
@@ -82,7 +95,7 @@ interrogation/operation needs to clearly set the context of that
 operation, which is what a user would do with the command line
 options.
 
-### Debugging the protocol
+## Debugging the protocol
 
 There is a "pipe spy" in `tests/sandboxed_emacs`. You can build the spy using
 
@@ -101,7 +114,7 @@ in log files in `/tmp`.
 NOTE that Emacs will invoke several instanced of what it believes is the real `c-xref` so
 there will be several log files to inspect.
 
-### OLCX Naming
+## OLCX Naming
 
 It seems that all on-line editing server functions have an `olcx` prefix,
 "On-Line C-Xrefactory", maybe...
