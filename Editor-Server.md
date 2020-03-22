@@ -10,9 +10,16 @@ communication is over stdin/stdout using a protocol which from the editor
 is basically a version of the command line options.
 
 When the editor has delivered all information to the server it sends 'end-of-option'
-as a command and the edit server processes whatever it has and responds with '<sync>'
+as a command and the edit server processes whatever it has and responds with '\<sync\>'
 which means that the editor can fetch the result in the file it named as the output file
 using the '-o' option.
+
+NOTE: As long as the communication between the editor and the server is open, the same
+output file will be used. This makes it hard to catch some interactions, since an editor
+operation might result in multiple interactions, and the output file is then re-used.
+
+Setting the emacs variable `c-xref-debug-mode` forces the editor to copy the content of
+such an output file to a separate temporary file before re-using it.
 
 For some interactions the editor starts a completely new and fresh `c-xref` process...
 
