@@ -16,9 +16,7 @@ The editor invokes a new `c-xref` process for the following cases:
 
 ## Refactoring
 
-When the editor decides to do a refactoring, it starts another `c-xref` process. There is some unclear and intricate interaction here, e.g. if you just call `c-xref` with a `-refactory` operation, you might get an error saying
-
-     internal check 'buf' is not valid in 'refactory.c:661'
+Each refactoring operation calls a new instance of `c-xref`.
 
 ## Create project
 
@@ -28,5 +26,6 @@ When a `c-xref` function is executed in the editor and there is no project cover
 
 There is some magical buffer management happening inside of `c-xref` which is not clear to me at this point. Basically it looks like the editor-side tries to keep the server in sync with which buffers are opened with what file...
 
-At this point I suspect that `-preload <file1> <file2>` means copy `<file1>` into `<file2>` and set up a "buffer" describing that file.
+At this point I suspect that `-preload <file1> <file2>` means that the editor has saved a copy `<file1>` in `<file2>` and requests the server to set up a "buffer" describing that file.
 
+This is essential when doing refactoring since the version of the file most likely only exists in the editor, so the editor has to tell the server the current content somehow, this is the `-preload` option.
