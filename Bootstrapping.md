@@ -11,9 +11,12 @@ _c-xref_ is also bootstrapped into reading in a lot of predefined
 header files to get system definitions as "preloaded
 definitions".
 
-NOTE: Why this pre-loading is necessary, I don't exactly know. It
-might be an optimization. In any case it creates an extra complexity
+Why this pre-loading was necessary, I don't exactly know. It
+might be an optimization, or an idea that was born early and then just
+kept on and on. In any case it creates an extra complexity
 building and maintaining and to the structure of _c-xref_.
+
+So this must be removed, see below.
 
 ### Mechanism
 
@@ -88,4 +91,23 @@ changed in the `strFill.bs.h` file.
 
 One way to handle this is of course to use `c-xrefactory` itself and
 rename fields. This requires that the project settings also include a
-pass with BOOTSTRAP set.
+pass with BOOTSTRAP set, which it does.
+
+## Removing
+
+I've started removing this step. In TODO.org I keep a hierarchical list
+of the actions to take (in a Mikado kind of style).
+
+The basic strategy is to start with structures that no other structure
+depends on. Using the script `utils/struct2dot.py` you can generate a
+DOT graph that shows those dependencies.
+
+Removal can be done in a couple of ways
+
+1. If it's a very small structure you can replace a call to a `FILL_()` macro
+with a [compound literal](https://gcc.gnu.org/onlinedocs/gcc/Compound-Literals.html)
+
+2. A better approach is usually to replace it with a `fillXXX()` function, or even
+better, with a `newXXX()`, if it consistently is preceeded with an allocation
+(in the same memory!). To see what fields vary you can grep all such calls, make a
+CSV-file from that, and compare all rows.
