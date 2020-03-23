@@ -104,7 +104,7 @@ DOT graph that shows those dependencies.
 
 Removal can be done in a couple of ways
 
-1. If it's a very small structure you can replace a call to a `FILL_()` macro
+1. If it's a very small structure you can replace a call to a `FILL_XXX()` macro
 with a [compound literal](https://gcc.gnu.org/onlinedocs/gcc/Compound-Literals.html)
 
 2. A better approach is usually to replace it with a `fillXXX()` function, or even
