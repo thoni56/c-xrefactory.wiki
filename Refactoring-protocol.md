@@ -1,0 +1,29 @@
+Dechiffrering the interaction between an editor and the edit server in `c-xrefactory` isn't easy. The protocol isn't
+very clear or concise. Here I'm starting to collect the important bits of the invocation, the required and relevant options
+and the returned information.
+
+The test cases for various refactoring operations should give you some more details.
+
+All of these require a `-p` (project) option to know which c-xref project options to read.
+
+## Rename
+
+*Invocation:* `-rfct-rename -renameto=NEW_NAME -olcursor=POSITION`
+
+*Result:* sequence of
+```
+<goto>
+ <position-off off=POSITION len=N>FILE</position-off>
+</goto>
+<precheck len=N>STRING</precheck>
+```
+followed by sequence of
+```
+<goto>
+ <position-off off=POSITION len=N>FILE</position-off>
+</goto>
+<replacement>
+ <str len=N>ORIGINAL</str>  <str len=N>REPLACEMENT</str>
+</replacement>
+```
+
