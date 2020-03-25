@@ -8,7 +8,9 @@ All of these require a `-p` (project) option to know which c-xref project option
 
 ## Rename
 
-*Invocation:* `-rfct-rename -renameto=NEW_NAME -olcursor=POSITION`
+*Invocation:* `-rfct-rename -renameto=NEW_NAME -olcursor=POSITION FILE`
+
+*Semantics:* The symbol under the cursor (at POSITION in FILE) should be renamed (replaced at all occurrences) by NEW_NAME.
 
 *Result:* sequence of
 ```
