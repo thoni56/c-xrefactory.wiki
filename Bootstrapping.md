@@ -1,5 +1,17 @@
 ## Bootstrapping
 
+### FILLs REMOVED!
+
+As indicated in [FILL_macros](https://github.com/thoni56/c-xrefactory/wiki/FILL_macros)
+the bootstrapping of FILL-macros has finally and fully removed.
+
+Gone is the `compiler_defines.h`, which was just removed without any obvious adverse effects.
+Maybe that will come back and bite me when we move to more platforms other than linux and
+MacOS...
+
+Left is, at this point, only the `enumTxt` generation, so most of the text below is kept
+for historical reasons.
+
 ### Rationale
 
 _c-xref_ uses a load of structures, and lists of them, that need to be
@@ -71,6 +83,14 @@ because of such definitions on Darwin which where not in the
 
 TODO?: As this is a more general approach it should possibly
 completely replace the "programmed" ones in `options.c`?
+
+### enumTxt
+
+For some cases the string representing the value of an Enum is needed.
+`c-xref` handles this using the "usual" 'parse code and generate' method.
+With
+
+    
 
 ### Include paths
 
