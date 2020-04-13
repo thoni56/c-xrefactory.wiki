@@ -1,3 +1,8 @@
+_**The FILL macros are now fully replaced by native functions or some other,**_
+_**more refactoring-friendly, mechanism. Yeah!**_
+
+***
+
 During bootstrapping a large number of macros named ____FILL_xxxx__ is
 created. The intent is that you can fill a complete structure with one
 call, somewhat like a constructor, but here it's used more generally
