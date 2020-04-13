@@ -5,7 +5,7 @@
 As indicated in [FILL_macros](https://github.com/thoni56/c-xrefactory/wiki/FILL_macros)
 the bootstrapping of FILL-macros has finally and fully been removed.
 
-Gone is the `compiler_defines.h`, which was just removed without any obvious adverse effects.
+Gone is also the `compiler_defines.h`, which was just removed without any obvious adverse effects.
 Maybe that will come back and bite me when we move to more platforms other than linux and
 MacOS...
 
