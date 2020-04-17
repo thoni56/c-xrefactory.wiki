@@ -1,5 +1,9 @@
 ## Bootstrapping
 
+### BOOTSTRAP REMOVED!
+
+Once the FILL-macros was removed, we could move the enum-generation to use the actual `c-xref`. So from now on we build `c-xref` directly from the sources in the repo. Changes to any enums will trigger a re-generation of the enumTxt-files but since the enumTxt-files are only conversion of enum values to strings any mismatch will not prevent compilation, and it would even be possible to a manual update. This is a big improvement over the previous situation!
+
 ### FILLs REMOVED!
 
 As indicated in [FILL_macros](https://github.com/thoni56/c-xrefactory/wiki/FILL_macros)
