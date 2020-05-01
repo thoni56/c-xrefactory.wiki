@@ -22,7 +22,10 @@ source, so this is something that needed change. We also want to
 distribute _c-xref_ as an el-get library which requires building from
 source and should generate a version specific for the current system.
 
-The strategy selected, until some better idea comes along, is to try
+~~The strategy selected, until some better idea comes along, is to try
 to build a _c-xref.bs_, if there isn't one already, from the sources in
 the repository and then use that to re-generate the definitions and
-rebuild a proper _c-xref_. See Bootstrapping.
+rebuild a proper _c-xref_. See Bootstrapping.~~
+
+We have managed to remove the complete bootstrapping step, so `c-xrefactory`
+now builds like any other project.
