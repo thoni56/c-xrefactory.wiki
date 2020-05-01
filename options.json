@@ -7,8 +7,26 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Intro : Home.md",
-      "Design.md"
+      "Intro: Home.md",
+      "Intro: Functionality.md",
+      "Intro: Design.md",
+      "Intro: Building.md",
+      "Intro: Regimes.md",
+      "Usage: User-Guide.md",
+      "Usage: Code Comments.md",
+      "Design: Parsers.md",
+      "Design: CXRefs Files.md",
+      "Design: Editor Interface.md",
+      "Design: Editor Server.md",
+      "Design: Include Files.md",
+      "Design: Memory Management.md",
+      "Design: Passes.md",
+      "Design: Refactoring Protocol.md",
+      "Design: Refactoring.md",
+      "Design: Users.md",
+      "Archive: History.md",
+      "Archive: How-Things_Were.md",
+      "Archive: FILL_macros.md"
     ]
   },
   "separator": ":-",
