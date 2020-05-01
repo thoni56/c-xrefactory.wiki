@@ -4,6 +4,7 @@
     * [Design](./Intro__Design)
     * [Regimes](./Intro__Regimes)
     * [Building](./Intro__Building)
+    * [Versions](./Intro__Versions)
   * Design
     * [Passes](./Design__Passes)
     * [Parsers](./Design__Parsers)
@@ -14,15 +15,13 @@
     * [Editor Server](./Design__Editor-Server)
     * [Include Files](./Design__Include-Files)
     * [Memory Management](./Design__Memory-Management)
+    * [Naming](./Design__Naming)
+    * [Reading_Files](./Design__Reading_Files)
     * [Refactoring Protocol](./Design__Refactoring-Protocol)
   * Archive
     * [History](./Archive__History)
     * [FILL Macros](./Archive__FILL-Macros)
     * [How Things Were](./Archive__How-Things-Were)
-  * [Design_Reading_Files](./Design_Reading_Files)
-  * Todo
-    * [Naming](./Todo__Naming)
-    * [Versions](./Todo__Versions)
   * Usage
     * [Code Comments](./Usage__Code-Comments)
     * [User Guide](./Usage__User-Guide)
