@@ -1,15 +1,39 @@
 # Introduction
 
-This is a very initial version of a better User Guide for `c-xrefactory`. There is a lot of documentation in the Emacs files and the help and info texts there. So this will be a more readable and complete documentation on what you can do with `c-xrefactory` and how you can configure it to your specific context.
+This is a very initial version of a better User Guide for
+`c-xrefactory`. There is a lot of documentation in the Emacs files and
+the help and info texts there. So this will be a more readable and
+complete documentation on what you can do with `c-xrefactory` and how
+you can configure it to your specific context.
 
 # Compiler defines
 
-In order to analyze the source code in the same way as you compiler does, there are two ways it uses to do this.
+In order to analyze the source code in the same way as you compiler
+does, there are two ways it uses to do this.
 
 ## Compiler built-in defines
 
-`c-xrefactory` automatically discovers the defines done by the compiler by running the compiler and create the same defines before it analyzes the source. Currently it uses `gcc -E -dM` to do this. If you are using another compiler you have to use the second method.
+`c-xrefactory` automatically discovers the defines done by the
+compiler by running the compiler and create the same defines before it
+analyzes the source. Currently it uses `gcc -E -dM` to do this. If you
+are using another compiler you have to use the second method.
 
 ## Project file settings
 
-In the project configuration settings in your `.c-xrefrc` file you can place definitions that are specific for you needs. There you can also define different settings for multiple runs, e.g. if your source is used on Windows you probably have some lines that are not compiled in a Linux environment, but you still want to be able to include symbols on those lines in a rename operation whichever platform you do the refactoring on.
+In the project configuration settings in your `.c-xrefrc` file you can
+place definitions that are specific for you needs. There you can also
+define different settings for multiple runs, e.g. if your source is
+used on Windows you probably have some lines that are not compiled in
+a Linux environment, but you still want to be able to include symbols
+on those lines in a rename operation whichever platform you do the
+refactoring on.
+
+## -pass
+
+In the project settings (in .c-xrefrc) you can specify a number of
+passes with different compiler settings in case your project are built
+with different defines, on different platforms for example.
+
+This allows `c-xref` to analyse all "branches" and find all
+occurrences of variables and function calls even though they might not
+be used on the current platform.
