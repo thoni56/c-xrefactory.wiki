@@ -1,5 +1,5 @@
+  * [Home](./Home)
   * Intro
-    * [Home](./Intro%3A%20Home)
     * [Functionality](./Intro%3A%20Functionality)
     * [Design](./Intro%3A%20Design)
     * [Building](./Intro%3A%20Building)
