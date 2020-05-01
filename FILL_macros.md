@@ -16,7 +16,7 @@ understanding, and refactoring, `c-xrefactory` such a pain. Not to
 mention the extra bootstrap step.
 
 I just discovered the compound literals of C99. And I'll experiment
-with replacing the FILL macros with compound literals assignments
+with replacing some of the FILL macros with compound literals assignments
 instead.
 
     FILL_symbolList(memb, pdd, NULL);
