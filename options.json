@@ -28,7 +28,7 @@
       "Archive__FILL__Macros.md"
     ]
   },
-  "separator": "__",
+  "separator": ":-",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
