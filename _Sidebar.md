@@ -2,13 +2,13 @@
   * Intro
     * [Functionality](./Intro%3A-Functionality)
     * [Design](./Intro%3A-Design)
-    * [Regimes](./Intro%3A-Regimes)
     * [Building](./Intro%3A-Building)
     * [Versions](./Intro%3A-Versions)
   * Usage
     * [User Guide](./Usage%3A-User-Guide)
     * [Code Comments](./Usage%3A-Code-Comments)
   * Design
+    * [Regimes](./Design%3A-Regimes)
     * [Passes](./Design%3A-Passes)
     * [Parsers](./Design%3A-Parsers)
     * [Memory Management](./Design%3A-Memory-Management)

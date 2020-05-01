@@ -14,6 +14,7 @@
       "Intro:-Building.md",
       "Usage:-User-Guide.md",
       "Usage:-Code-Comments.md",
+      "Design:-Regimes.md",
       "Design:-Passes.md",
       "Design:-Parsers.md",
       "Design:-Memory-Management.md",
