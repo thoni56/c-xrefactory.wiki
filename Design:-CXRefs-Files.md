@@ -1,3 +1,10 @@
+`c-xref` creates a database of references for all symbols it encounters. There is limited
+support to automatically update these in the edit-compile cycle, you might have to
+update manually now and then.
+
+The project settings (or command line options) indicate where the file(s) are created
+and one option controls the number of files to be used, `-refnum`.
+
 This file (or files) contains compact, but textual representations of
 the cross-reference information. Format is somewhat complex, but here
 are somethings that I think I have found out:
