@@ -12,7 +12,11 @@ Each file is identified by a filenumber, which is an index into the
 file table, and seems to have a `lexBuffer` tied to it so that you can
 just continue from where ever you were. That in turn contains a
 `CharacterBuffer` (renamed from `charBuf`) that handles the actual
-character reading. The intricate interaction between these are yet to
+character reading.
+
+And there is also an "editorBuffer"...
+
+The intricate interaction between these are yet to
 be discovered.
 
 As of this minute it looks like lexing/scanning is performed in two
