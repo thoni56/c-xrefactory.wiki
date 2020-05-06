@@ -15,7 +15,9 @@ attempt at optimizing. ("The root of all evil is premature optimization" and
 "Make it work, make it right, make it fast".)
 
 It seems to all start in `initInput()` in yylex.c where the single call to
-`fillFileDescriptor()` is made.
+`fillFileDescriptor()` is made. But you might wonder why this function does
+some initial reading, this should be pushed down to the buffers in the file
+descriptor.
 
 ## Lexing/scanning
 
