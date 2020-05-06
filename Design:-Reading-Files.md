@@ -8,8 +8,11 @@ character reading.
 
 And there is also an "editorBuffer"...
 
-The intricate interaction between these are yet to
-be discovered.
+The intricate interaction between these are hard to follow as the code
+here are littered with short character names which are copies of fields
+in the structures, and infested with many macros, probably in an ignorant
+attempt at optimizing. ("The root of all evil is premature optimization" and
+"Make it work, make it right, make it fast".)
 
 As of this minute it looks like lexing/scanning is performed in two
 layers, one in `lex.c` which seems to be doing the actual lexing into
