@@ -14,6 +14,11 @@ in the structures, and infested with many macros, probably in an ignorant
 attempt at optimizing. ("The root of all evil is premature optimization" and
 "Make it work, make it right, make it fast".)
 
+It seems to all start in `initInput()` in yylex.c where the single call to
+`fillFileDescriptor()` is made.
+
+## Lexing/scanning
+
 As of this minute it looks like lexing/scanning is performed in two
 layers, one in `lex.c` which seems to be doing the actual lexing into
 lexems, and another level in `yylex.c` which uses some type of lexem
