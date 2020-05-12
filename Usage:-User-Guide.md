@@ -21,7 +21,7 @@ are using another compiler you have to use the second method.
 ## Project file settings
 
 In the project configuration settings in your `.c-xrefrc` file you can
-place definitions that are specific for you needs. There you can also
+place definitions that are specific for your needs. There you can also
 define different settings for multiple runs, e.g. if your source is
 used on Windows you probably have some lines that are not compiled in
 a Linux environment, but you still want to be able to include symbols
