@@ -37,3 +37,13 @@ with different defines, on different platforms for example.
 This allows `c-xref` to analyse all "branches" and find all
 occurrences of variables and function calls even though they might not
 be used on the current platform.
+
+# Problems
+
+## c-xref mixes up symbols with the same name in different scopes
+
+This is caused by the tags creation optimizes for speed rather than
+correctness. The switch `-exactpositionresolve` turns on the more
+careful analysis. To turn this on put the option in the project
+definitions. Tags have to be re-generated and this turns off the
+possibility for fast updates.
