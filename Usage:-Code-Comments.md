@@ -1,9 +1,10 @@
 `c-xref` supports special _code comments_. They allow commenting out code but the code will still be
 analyzed by `c-xref`. This means that renames and references work within these comments too.
 
-The format is a normal comment but where the first character is the `&`. E.g
+The format is a normal comment but where the first character is the `&`, and, in case of block comments,
+they should also end with `&`. E.g
 
-    /*& if (a... */
+    /*& if (a... &*/
 
 or
 
