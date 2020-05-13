@@ -1,6 +1,12 @@
 _C-xref_ uses a patched version of berkley yacc to generate
-parsers. There are a number of parsers, for C, C expressions and
-Java. There are also traces of calls to the C++ parser that existed
+parsers. There are a number of parsers
+
+- C
+- Yacc
+- Java
+- C expressions
+
+There are also traces of calls to the C++ parser that existed
 but was proprietary.
 
 The patch to byacc is mainly to the skeleton and seems to relate
