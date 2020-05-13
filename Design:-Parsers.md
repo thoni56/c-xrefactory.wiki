@@ -19,5 +19,5 @@ in the same executable. The Makefile generates the parsers and renames
 them as appropriate.
 
 TODO?: Should we just scrap the Java support and focus on C since a)
-the Java support is for Java 1.6 and b) there are more mature Java
+the Java support is for ancient Java versions and b) there are more mature Java
 refactoring support available?
