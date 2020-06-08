@@ -21,6 +21,9 @@
     * [Modules and Include Files](./Design%3A-Modules-and-Include-Files)
     * [Naming](./Design%3A-Naming)
     * [Reading Files](./Design%3A-Reading-Files)
+  * Development
+    * [Setup](./Development%3A-Setup)
+    * [Tests](./Development%3A-Tests)
   * Archive
     * [How Things Were](./Archive%3A-How-Things-Were)
     * [FILL Macros](./Archive%3A-FILL-Macros)
