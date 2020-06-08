@@ -8,7 +8,5 @@ It is
 - a generator for persistent cross-reference data
 - a reference server for editors, serving cross-reference, navigational and completion data for over a protocol
 - a refactoring server (the worlds first to cross the Refactoring Rubicon)
-- a generator for structure-fill macros, enumeration value name strings
 
-The last one is an add-on which should be removed. The first is a kind of a Doxygen-precursor, which might be useful.
-But it is the middle three that are unique and constitutes the great value of this project.
+Is the last three that are unique and constitutes the great value of this project.

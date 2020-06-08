@@ -3,23 +3,37 @@ described how things were before. They are no longer true, since that
 quirk, magic or bad coding is gone. But it is kept here as an archive
 for those wanting to do backtracking to original sources.
 
+## EnumTxt generation REMOVED!
+
+To be able to print the string values of enums the module generate.c
+(called when regime was RegimeGenerate) could also generate string
+arrays for all enums. By replacing that with some pre-processor magic
+for the few that was actually needed (mostly in log_trace() calls) we
+could do away with that whole functionality too.
+
 ## Bootstrapping
 
 ### BOOTSTRAP REMOVED!
 
-Once the FILL-macros was removed, we could move the enum-generation to use the actual `c-xref`. So from now on we build `c-xref` directly from the sources in the repo. Changes to any enums will trigger a re-generation of the enumTxt-files but since the enumTxt-files are only conversion of enum values to strings any mismatch will not prevent compilation, and it would even be possible to a manual update. This is a big improvement over the previous situation!
+Once the FILL-macros was removed, we could move the enum-generation to
+use the actual `c-xref`. So from now on we build `c-xref` directly
+from the sources in the repo. Changes to any enums will trigger a
+re-generation of the enumTxt-files but since the enumTxt-files are
+only conversion of enum values to strings any mismatch will not
+prevent compilation, and it would even be possible to a manual
+update. This is a big improvement over the previous situation!
 
 ### FILLs REMOVED!
 
 As indicated in [FILL_macros](https://github.com/thoni56/c-xrefactory/wiki/FILL_macros)
 the bootstrapping of FILL-macros has finally and fully been removed.
 
-Gone is also the `compiler_defines.h`, which was just removed without any obvious adverse effects.
-Maybe that will come back and bite me when we move to more platforms other than linux and
-MacOS...
+Gone is also the `compiler_defines.h`, which was just removed without
+any obvious adverse effects.  Maybe that will come back and bite me
+when we move to more platforms other than linux and MacOS...
 
-Left is, at this point, only the `enumTxt` generation, so most of the text below is kept
-for historical reasons.
+Left is, at this point, only the `enumTxt` generation, so most of the
+text below is kept for historical reasons.
 
 ### Rationale
 
@@ -97,9 +111,7 @@ completely replace the "programmed" ones in `options.c`?
 
 For some cases the string representing the value of an Enum is needed.
 `c-xref` handles this using the "usual" 'parse code and generate' method.
-With
-
-    
+The module `generate.c` does this generation too.
 
 ### Include paths
 
