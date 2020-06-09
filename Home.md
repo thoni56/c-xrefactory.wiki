@@ -44,7 +44,7 @@ variables rather than the structures that are actually there. And
 there are also a lot of macros. Unfortunately macros are hard to
 refactor to functions.
 
-As there is general way to refactor a macro to a function, various
+As there is no general way to refactor a macro to a function, various
 techniques must be applied. I wrote [a blog post](https://www.responsive.se/thomas/2020/05/14/refactoring-macros-to-functions/)
 about one that have been fairly successful.
 
