@@ -11,6 +11,8 @@ arrays for all enums. By replacing that with some pre-processor magic
 for the few that was actually needed (mostly in log_trace() calls) we
 could do away with that whole functionality too.
 
+(Last commit with enum generation intact is https://github.com/thoni56/c-xrefactory/commit/aafd7b1f813f2c17c684ea87ac87a0be31cdd4c4.)
+
 ## Bootstrapping
 
 ### BOOTSTRAP REMOVED!
