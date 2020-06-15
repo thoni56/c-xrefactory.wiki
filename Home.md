@@ -42,7 +42,7 @@ First the code is *terrible*, lost of single and double character
 variables (`cc`, `ccc`, ..) and lost of administration on local
 variables rather than the structures that are actually there. And
 there are also a lot of macros. Unfortunately macros are hard to
-refactor to functions.
+refactor to functions. (But I'm making progress...)
 
 As there is no general way to refactor a macro to a function, various
 techniques must be applied. I wrote [a blog post](https://www.responsive.se/thomas/2020/05/14/refactoring-macros-to-functions/)
