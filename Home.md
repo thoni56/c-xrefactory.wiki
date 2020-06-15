@@ -36,6 +36,10 @@ do that we need a better structure, and to dare to change that, we
 need to understand more of the intricacies of this beast, and we need
 tests. So the normal legacy code catch 22 applies...
 
+Test coverage is starting to look good, about 60% at the time of
+writing this. But that is mostly "application level" execution,
+rather than actual tests.
+
 ## Developing. There be dragons...
 
 First the code is *terrible*, lost of single and double character
