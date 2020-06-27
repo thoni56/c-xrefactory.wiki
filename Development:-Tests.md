@@ -30,6 +30,17 @@ There are two basic strategies for the tests:
 - run a `c-xref` command, catch its output and verify
 - run a series of command using the EDIT_SERVER_DRIVER, collect output and results and verify
 
+Some tests do not even test its output and only provide coverage.
+
+Some tests do a very bad job at verifying either because my
+understanding at that time was very low, or because it is hard to
+verify the output. E.g. the "test" for generate references are only
+grepping the CXrefs files for some strings, not verifying that they
+actually point to the correct place.
+
+Hopefully this will change as the code gets into a better state and
+the understanding grows.
+
 ### General setup
 
 Since all(?) `c-xref` operation rely on an options file which must
