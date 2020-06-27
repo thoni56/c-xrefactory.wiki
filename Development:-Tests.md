@@ -2,17 +2,19 @@
 
 ## Unittests
 
-There are very few unittests at this point. All use `Cgreen` as the
-unittest framework. If you are unfamiliar with it the most important
-point is that it can mock functions, so you will find mock
-implementations of all external functions for a module in a
-corresponding `<module>.mock` file.
+There are very few unittests at this point, only covering single digit
+percent of the code. The "units" in this project are unclear and
+entangled so creating unittests is hard since it was not build to be
+tested, test driven or even clearly modularized.
 
-Most modules are at least under test, meaning there is a
-<module>_tests.c in the unittest directory.
+All unittests use `Cgreen` as the unittest framework. If you are
+unfamiliar with it the most important point is that it can mock
+functions, so you will find mock implementations of all external
+functions for a module in a corresponding `<module>.mock` file.
 
-Since the dependencies of almost all modules are complex it is hard to
-create good unittests.
+Many modules are at least under test, meaning there is a
+<module>_tests.c in the unittest directory. Often only containing an
+empty test.
 
 ## Acceptance tests
 
@@ -22,8 +24,8 @@ really count as tests.
 
 Most acceptance tests are hacks at this point, Make-scripts tweaked
 until it produces some expected output. But at least they get the
-coverage up, and more are added as bugs are found so they provide
-increasing confidence when developing.
+coverage up (working our way up to the mid 60%), and more are added as
+bugs are found so they provide increasing confidence when developing.
 
 There are two basic strategies for the tests:
 
