@@ -6,6 +6,7 @@
     * [Versions](./Intro%3A-Versions)
   * Usage
     * [User Guide](./Usage%3A-User-Guide)
+    * [Tutorial](./Usage%3A-Tutorial)
     * [Code Comments](./Usage%3A-Code-Comments)
   * Design
     * [Regimes](./Design%3A-Regimes)
