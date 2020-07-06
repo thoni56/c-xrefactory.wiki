@@ -4,7 +4,7 @@ The `c-xref` proper can do the following things:
   - HTML-ify sources with cross references in links
   - answer an editors requests for navigation information
   - perform refactoring operations
-  - generate structure fill macros
+  - ~~generate structure fill macros~~
 
 One might surmise that the first two points was the initial purpose of
 what the original `Xrefactory` was based upon. Once that was in place
