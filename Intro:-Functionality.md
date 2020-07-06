@@ -14,7 +14,7 @@ re-architecting the C sources.
 What we'd like to do is partition the project into separate parts,
 each having a clear usage.
 
-As it happens, the five things that `c-xref` can do is also the <s>five</s> four
+As it happens, the things that `c-xref` can do is also the <s>five</s> four
 "task regimes" that are declared in the sources:
 
   - RegimeXref
