@@ -6,6 +6,17 @@ the help and info texts there. So this will be a more readable and
 complete documentation on what you can do with `c-xrefactory` and how
 you can configure it to your specific context.
 
+Currently the most extensive documentation is the doc folder (the `.man`
+and `.txt` files) and the Emacs info accessible from the Emacs menu
+`C-xref -> C-xref Misc -> C-xref Help`.
+
+# Emacs configuration
+
+There are some interesting and valuable customizations available for using
+`c-xref` from Emacs accessible from the menu `C-xref -> Options`. Some of those
+are almost invaluable. (I use a dark theme and then the standard colouring for
+the completion buffer is almost unusable.)
+
 # Compiler defines
 
 In order to analyze the source code in the same way as you compiler
