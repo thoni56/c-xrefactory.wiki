@@ -17,6 +17,15 @@ There are some interesting and valuable customizations available for using
 are almost invaluable. (I use a dark theme and then the standard colouring for
 the completion buffer is almost unusable.)
 
+I also recommend
+
+    (add-hook 'c-mode-common-hook 'c-xref-add-key-bindings-to-current-local-keymap)
+
+as this will add two convenient keys to the local keymap:
+
+    M-.    - Browse symbol under cursor
+    M-TAB  - Complete, as a more convenient alternative to F8 (at least for me with a 65% keyboard ;-)
+
 # Compiler defines
 
 In order to analyze the source code in the same way as you compiler
