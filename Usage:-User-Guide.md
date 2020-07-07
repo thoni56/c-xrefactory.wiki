@@ -14,8 +14,7 @@ and `.txt` files) and the Emacs info accessible from the Emacs menu
 
 There are some interesting and valuable customizations available for using
 `c-xref` from Emacs accessible from the menu `C-xref -> Options`. Some of those
-are almost invaluable. (I use a dark theme and then the standard colouring for
-the completion buffer is almost unusable.)
+are valuable.
 
 I also recommend
 
