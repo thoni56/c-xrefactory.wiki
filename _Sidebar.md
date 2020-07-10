@@ -5,6 +5,7 @@
     * [Building](./Intro%3A-Building)
     * [Versions](./Intro%3A-Versions)
   * [User Guide](./User-Guide)
+    * [Emacs](./User-Guide%3A-Emacs)
     * [Common](./User-Guide%3A-Common)
     * [C](./User-Guide%3A-C)
     * [Java](./User-Guide%3A-Java)
