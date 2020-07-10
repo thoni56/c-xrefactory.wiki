@@ -4,10 +4,12 @@
     * [Design](./Intro%3A-Design)
     * [Building](./Intro%3A-Building)
     * [Versions](./Intro%3A-Versions)
-  * Usage
-    * [User Guide](./Usage%3A-User-Guide)
-    * [Tutorial](./Usage%3A-Tutorial)
-    * [Code Comments](./Usage%3A-Code-Comments)
+  * [User Guide](./User-Guide)
+    * [Common](./User-Guide%3A-Common)
+    * [C](./User-Guide%3A-C)
+    * [Java](./User-Guide%3A-Java)
+    * [Tutorial](./User-Guide%3A-Tutorial)
+    * [Code Comments](./User-Guide%3A-Code-Comments)
   * Design
     * [Regimes](./Design%3A-Regimes)
     * [Passes](./Design%3A-Passes)
