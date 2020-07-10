@@ -27,6 +27,7 @@
     * [Reading Files](./Design%3A-Reading-Files)
   * Development
     * [Setup](./Development%3A-Setup)
+    * [Debugging](./Development%3A-Debugging)
     * [Tests](./Development%3A-Tests)
   * Archive
     * [How Things Were](./Archive%3A-How-Things-Were)
