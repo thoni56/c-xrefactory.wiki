@@ -73,7 +73,7 @@ as input a file containing a sequence of commands. You can use this to
 start an edit server session and then feed it with commands in the
 same fashion as an editor would do. The script also handles the
 communication through the buffer file (see [Editor
-Interface](Design:-Editor-Interface).
+Interface](./Design:-Editor-Interface)).
 
 ### Creating More Edit Server Tests
 
@@ -87,7 +87,7 @@ server, capturing the interaction to a file.
 With "pure" you just get the editor setup with `c-xref-debug-mode` and
 `c-xref-debug-preserve-tmp-files` on. This means that you can do what
 ever editor interactions you want and see the communication in the
-\*Messages\* buffer. See [Editor Interface](Design:-Editor-Interface)
+\*Messages\* buffer. See [Editor Interface](./Design:-Editor-Interface)
 for details.
 
 Once you have figure out which part of the \*Messages\* buffer are
