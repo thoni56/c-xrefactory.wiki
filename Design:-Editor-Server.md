@@ -3,6 +3,7 @@ the server, _c-xref_ and the editor part, at this point only emacs:en
 are supported so that's implemented in the env/emacs-packages. (The
 jEdit source is now also resurrected, but it is completely untested.)
 
+
 # Interaction
 
 The initial invocation of the edit server creates a process with which
@@ -25,7 +26,14 @@ copy the content of such an output file to a separate temporary file
 before re-using it.
 
 For some interactions the editor starts a completely new and fresh
-`c-xref` process...
+`c-xref` process, see below. And actually you can't do refactorings
+using the server, they have to be separate calls. I have yet to
+discover why this design choice was made.
+
+NOTE: There are many things in the sources that handles refactorings
+separately, such as r_opt, which is a separate copy of the options
+structure used only when refactoring.
+
 
 ## Protocol
 
@@ -69,6 +77,7 @@ FINDINGS:
 - c-xref-send-data-to-running-process in c-xref.el
 - c-xref-server-call-refactoring-task in c-xref.el
 
+
 ## Communication Protocol
 
 The editor server is started using the appropriate command line option
@@ -100,6 +109,7 @@ interrogation/operation needs to clearly set the context of that
 operation, which is what a user would do with the command line
 options.
 
+
 ## Debugging the protocol
 
 There is a "pipe spy" in `tests/sandboxed_emacs`. You can build the
@@ -119,6 +129,7 @@ The spy will log the communication between Emacs and the *real*
 
 NOTE that Emacs will invoke several instanced of what it believes is
 the real `c-xref` so there will be several log files to inspect.
+
 
 ## OLCX Naming
 
