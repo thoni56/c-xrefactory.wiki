@@ -9,19 +9,23 @@ The initial invocation of the edit server creates a process with which
 communication is over stdin/stdout using a protocol which from the editor
 is basically a version of the command line options.
 
-When the editor has delivered all information to the server it sends 'end-of-option'
-as a command and the edit server processes whatever it has and responds with '\<sync\>'
-which means that the editor can fetch the result in the file it named as the output file
-using the '-o' option.
+When the editor has delivered all information to the server it sends
+'end-of-option' as a command and the edit server processes whatever it
+has and responds with '\<sync\>' which means that the editor can fetch
+the result in the file it named as the output file using the '-o'
+option.
 
-NOTE: As long as the communication between the editor and the server is open, the same
-output file will be used. This makes it hard to catch some interactions, since an editor
-operation might result in multiple interactions, and the output file is then re-used.
+NOTE: As long as the communication between the editor and the server
+is open, the same output file will be used. This makes it hard to
+catch some interactions, since an editor operation might result in
+multiple interactions, and the output file is then re-used.
 
-Setting the emacs variable `c-xref-debug-mode` forces the editor to copy the content of
-such an output file to a separate temporary file before re-using it.
+Setting the emacs variable `c-xref-debug-mode` forces the editor to
+copy the content of such an output file to a separate temporary file
+before re-using it.
 
-For some interactions the editor starts a completely new and fresh `c-xref` process...
+For some interactions the editor starts a completely new and fresh
+`c-xref` process...
 
 ## Protocol
 
@@ -33,35 +37,29 @@ The definition of the protocol only caters for the server->editor part,
 the editor->server part consists of command lines resembling the command
 line options and arguments, and actually is handled by the same code.
 
-NOTE: I find it strange that the macros for C define static variables for
-these PROTOCOL_ITEMs in every C unit that includes _protocol.h_.
+The file `protocol.tc` is included in `protocol.h` and `protocol.c`
+which generates definitions and declarations for the elements through
+using some macros.
 
-NOTE: that there has been an improvement here since we now only
-generate a .c-file for the option data which is access through the
-.h-definitions as per normal, modern, C-style.
-
-NOTE: There is a similar structure with _c-xrefprotocol.elt_ which
+There is a similar structure with _c-xrefprotocol.elt_ which
 includes _protocol.tc_ to wrap the PROTOCOL_ITEMs into
-`defvar`s. Although, at this point, I don't understand exactly where
-that expansion is done for Emacs-lisp.
+`defvar`s.
 
-NOTE: there is now some Makefile trickery that ensures that these two
-are in sync.
+There is also some Makefile trickery that ensures that the C and elisp
+impementation are in sync.
 
-TODO: Create tests that exercise the protocol, both directions.
 
 ## Invocation of server
 
-It is at this point a bit unclear how the server calls actually
-work. It seems like the editor fires up a server and keeps talking
-over the established channel (elisp function
-'c-xref-start-server-process'). This puts extra demands on the memory
-management in the server, since it might need to handle multiple
-information sets and options (as read from a .cxrefrc-file) for
-multiple projects simultaneously over a longer period of
-time. (E.g. if the user enters the editor starting with one project
-and then continues to work on another then new project options need to
-be read, and new tag information be generated, read and cached.)
+The editor fires up a server and keeps talking over the established
+channel (elisp function 'c-xref-start-server-process'). This probably
+puts extra demands on the memory management in the server, since it
+might need to handle multiple information sets and options (as read
+from a .cxrefrc-file) for multiple projects simultaneously over a
+longer period of time. (E.g. if the user enters the editor starting
+with one project and then continues to work on another then new
+project options need to be read, and new tag information be generated,
+read and cached.)
 
 TODO: Figure out and describe how this works by looking at the
 elisp-sources.
@@ -70,10 +68,6 @@ FINDINGS:
 - c-xref-start-server-process in c-xref.el
 - c-xref-send-data-to-running-process in c-xref.el
 - c-xref-server-call-refactoring-task in c-xref.el
-
-TODO: create some examples and tests for this context.
-
-DONE: test/read_xrefs is a simple interaction with the server. (Which doesn't really work at this point.)
 
 ## Communication Protocol
 
@@ -108,7 +102,8 @@ options.
 
 ## Debugging the protocol
 
-There is a "pipe spy" in `tests/sandboxed_emacs`. You can build the spy using
+There is a "pipe spy" in `tests/sandboxed_emacs`. You can build the
+spy using
 
     make spy
 
@@ -116,16 +111,16 @@ and then start a sandboxed Emacs which invokes the spy using
 
     make
 
-This Emacs will be sandboxed to use its own .emacs-files and have HOME set to this
-directory.
+This Emacs will be sandboxed to use its own .emacs-files and have HOME
+set to this directory.
 
-The spy will log the communication between Emacs and the *real* `c-xref` (`src/c-xref`)
-in log files in `/tmp`.
+The spy will log the communication between Emacs and the *real*
+`c-xref` (`src/c-xref`) in log files in `/tmp`.
 
-NOTE that Emacs will invoke several instanced of what it believes is the real `c-xref` so
-there will be several log files to inspect.
+NOTE that Emacs will invoke several instanced of what it believes is
+the real `c-xref` so there will be several log files to inspect.
 
 ## OLCX Naming
 
-It seems that all on-line editing server functions have an `olcx` prefix,
-"On-Line C-Xrefactory", maybe...
+It seems that all on-line editing server functions have an `olcx`
+prefix, "On-Line C-Xrefactory", maybe...
