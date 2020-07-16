@@ -64,9 +64,8 @@ Since many operations are performed from the editor, and the editor
 starts an "edit server" process, many tests need to emulate this
 behaviour.
 
-NOTE: it seems as the edit server session is mostly used for
-navigation. Refactorings are actually performed as separate
-invocations of `c-xref`.
+The edit server session is mostly used for navigation. Refactorings
+are actually performed as separate invocations of `c-xref`.
 
 In `utils` there is a `edit_server_driver.py` script, which will take
 as input a file containing a sequence of commands. You can use this to
@@ -94,3 +93,15 @@ Once you have figure out which part of the \*Messages\* buffer are
 interesting you can copy that out to a file and run
 `utils/messages2commands.py` on it to get a file formatted for input
 to `edit_server_driver.py`.
+
+NOTE: the `messages2commands` script removes any `-preload` so you
+need to take care that the positions inside the buffers are not
+changed between interactions lest the `-olcursor` and `-olmark` will
+be wrong. (You can just undo the change after a refactoring or
+rename).
+
+NOTE: `-preload` is the mechanism where the editor can send modified
+buffers to `c-xref` so thay you don't have to save between
+refactorings, which is particularly important in the case of extract
+since the extraction creates a default name which the editor then does
+a rename of.
