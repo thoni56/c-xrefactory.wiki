@@ -67,11 +67,11 @@ behaviour.
 The edit server session is mostly used for navigation. Refactorings
 are actually performed as separate invocations of `c-xref`.
 
-In `utils` there is a `edit_server_driver.py` script, which will take
-as input a file containing a sequence of commands. You can use this to
-start an edit server session and then feed it with commands in the
-same fashion as an editor would do. The script also handles the
-communication through the buffer file (see [Editor
+In `utils` there is a `server_driver.py` script, which will take as
+input a file containing a sequence of commands. You can use this to
+start an edit, refactory or tag server session and then feed it with
+commands in the same fashion as an editor would do. The script also
+handles the communication through the buffer file (see [Editor
 Interface](./Design:-Editor-Interface)).
 
 ### Creating More Edit Server Tests
@@ -92,7 +92,7 @@ for details.
 Once you have figure out which part of the \*Messages\* buffer are
 interesting you can copy that out to a file and run
 `utils/messages2commands.py` on it to get a file formatted for input
-to `edit_server_driver.py`.
+to `server_driver.py`.
 
 NOTE: the `messages2commands` script removes any `-preload` so you
 need to take care that the positions inside the buffers are not
