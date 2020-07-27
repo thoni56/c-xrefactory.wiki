@@ -98,7 +98,10 @@ NOTE: the `messages2commands` script removes any `-preload` so you
 need to take care that the positions inside the buffers are not
 changed between interactions lest the `-olcursor` and `-olmark` will
 be wrong. (You can just undo the change after a refactoring or
-rename).
+rename). Of course this also applies if you want to mimic a sequence
+of refactorings, like the `jexercise` move method example. Sources will
+then change so the next refactoring works from content of buffers, so you
+have to handle this specifically.
 
 NOTE: `-preload` is the mechanism where the editor can send modified
 buffers to `c-xref` so thay you don't have to save between
