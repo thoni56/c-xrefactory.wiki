@@ -1,4 +1,4 @@
-To build you should be able to do
+To build you should be able to do something like (may have changed over time...)
 
     cd src
     make
@@ -9,9 +9,11 @@ But since the details of the building process are somewhat contrieved
 and not so easy to see through, here's the place where that should be
 described. Please clarify, if there is something that's missing.
 
-One step in the build process is generating initialization information
-for all the things in standard include files, which of course becomes
-very dependent on the system you are running this on.
+One step in the build process was generating initialization information
+for all the things in standard include files, which of course became
+very dependent on the system you are running this on. This has now moved
+into functions inside `c-xref` itself, like finding DEFINEs and include
+paths.
 
 The initial recovered c-xrefactory relied on having a working _c-xref_
 for the current system. I don't really know how they managed to do
