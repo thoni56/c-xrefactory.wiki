@@ -12,15 +12,26 @@ project options to read.
 
 ## General Principles
 
-Any refactoring must be done using a separate invocation, the edit
-server mode cannot handle refactorings. (Why this design choice?)
+Refactorings are done using a separate invocation, the edit server
+mode cannot handle refactorings. At least that is how the Emacs client
+does it (haven't looked at the Jedit version).
 
-If the refactoring succeeds the suggested edits is a per usual in the
-communications buffer.
+I suspect that it once was a single server that did both the symbol
+management and the refactoring as there are remnants of a separate
+instance of the option structure named "refactoringOptions". Also the
+check for the refactoring mode is done using
+`options.refactoringRegime == RegimeRefactory` which seems strange.
+
+Anyway, if the refactoring succeeds the suggested edits is a per usual
+in the communications buffer.
 
 However, there are a couple of cases where the communcation does not
-end there. (My guess at this point is that it is the refactoring
-server that closes the connection when it is done...)
+end there. Possibly because the client needs to communicate some
+information back before the refactoring server can finish the job,
+like presenting some menu selection.
+
+My guess at this point is that it is the refactoring
+server that closes the connection when it is done...
 
 ## Rename
 
