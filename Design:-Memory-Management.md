@@ -11,81 +11,66 @@ point. Tag data?
 
 # Memory "types"
 
-There seems to be a number of semi-static areas in which various kinds of data can be allocated:
-````
-extern S_memory *cxMemory;
-extern char tmpMemory[SIZE_TMP_MEM];
-extern char memory[SIZE_workMemory];
-extern char tmpWorkMemory[SIZE_tmpWorkMemory];
-extern int tmpWorkMemoryi;
-extern char ppmMemory[SIZE_ppmMemory];
-extern int ppmMemoryi;
-extern char ftMemory[SIZE_ftMemory];
-extern int ftMemoryi;
-extern int olcxMemoryAllocatedBytes;
-extern jmp_buf s_memoryResize;
-extern char mbMemory[SIZE_mbMemory];
-extern int mbMemoryi;
-````
-The details of the use of the various areas has to be investigated.
+Mostly `c-xrefactory` does its own memory management. It uses a number
+of different strategies, which has/had its own macros.
 
-# Allocation functions
+# Static memory allocation
 
-For each type of memory there are allocation functions. E.g
+Static memory (SM_ prefix) are static areas allocated by the compiler
+which is then indexed using a similarly named index variable
+(e.g. `ftMemory` and `ftMemoryIndex`), something the macros took
+advantage of. These are
 
-````
-/* java class-file read allocations ( same memory as cpp !!!!!!!! ) */
-#define CF_ALLOC(p,t)           {SM_ALLOC(ppmMemory,p,t);}
-#define CF_ALLOCC(p,n,t)        {SM_ALLOCC(ppmMemory,p,n,t);}
-#define CF_REALLOCC(p,n,t,on)	{SM_REALLOCC(ppmMemory,p,n,t,on);}
-#define CF_FREE_UNTIL(p)        {SM_FREE_UNTIL(ppmMemory,p);}
-#define CF_FREE(p)              { }
+- `ftMemory`
+- `ppmMemory`
+- `mbMemory`
 
-/* cross - references global symbols allocations */
-#define CX_ALLOC(p,t)           {DM_ALLOC(cxMemory,p,t);}
-#define CX_ALLOCC(p,n,t)        {DM_ALLOCC(cxMemory,p,n,t);}
-#define CX_FREE_UNTIL(p)        {DM_FREE_UNTIL(cxMemory,p);}
-````
+Two special cases of static memory also exist:
 
-Note the SM_ and DM_ prefix which seems to indicate difference in allocation. Possibly
-"Static Memory" and "Dynamic Memory" since the `XM_ALLOCC()` functions looks different in
-this aspect.
+- `stackMemory` - synchronous with program structure and has CodeBlock markers
+- `tmpMemory` - seems not to be an actual memory, but instead just a temporary area where filenames and other strings can be stored temporarily
 
-Here are all the `*_ALLOCC()` functions:
+These areas cannot be extended, when it overruns the program stops.
 
-````
-head.h:#define PP_ALLOC(p,t)           {SM_ALLOC(ppmMemory,p,t);}
-head.h:#define CF_ALLOC(p,t)           {SM_ALLOC(ppmMemory,p,t);}
-head.h:#define CX_ALLOC(p,t)           {DM_ALLOC(cxMemory,p,t);}
-head.h:#define FT_ALLOC(p,t)           {SM_ALLOC(ftMemory,p,t);}
-head.h:#define OPT_ALLOC(p,t)          {DM_ALLOC(((S_memory*)&s_opt.pendingMemory),p,t);}
-head.h:#define OLCX_ALLOC(p,t) OLCX_ALLOCC(p,1,t)
-head.h:#define ED_ALLOC(p,t) ED_ALLOCC(p,1,t)
-memory.h:#define SM_ALLOC(mem,p,t) {SM_ALLOCC(mem,p,1,t);}
-memory.h:#define DM_ALLOC(mem,p,t) {DM_ALLOCC(mem,p,1,t);}
-misc.h:#define XX_ALLOC(p,t)           {p = (t*) stackMemoryAlloc(sizeof(t)); }
-yylex.c:#define MB_ALLOC(p,t)           {SM_ALLOC(mbMemory,p,t);}
-````
+# Dynamic memory allocation
 
-This also seems to indicate that each type of memory is either dynamic or static and handled either as an
-array of pointers to dynamically allocated memory or a static array of "bytes" with an index.
+## Using the Memory structure
 
-# Duality of XX_ALLOC() and StackMemAlloc()
+This structure is used for one of the two dynamic memory allocation
+schemes, one where overflow handling can be triggered. The structure
+contains a function pointer that can be invoked when overflow occurs.
 
-There are two very similar sets of allocation functions for "stack memory", the macros `XX_ALLOC`
-and `XX_ALLOCC` which writes an address to the allocated memory into the first argument, and `stackMemory*`
-which (in the normal C convention) returns a pointer:
+The scary part of this is that it assumes that directly after it,
+there is a area of some arbitrary size that can be used for
+allocation. `dm_alloc()`, previously a macro, returns pointers into
+that area.
 
-````
-/* stack memory synchronized with program block structure */
-#define XX_ALLOC(p,t)           {p = (t*) stackMemoryAlloc(sizeof(t)); }
-#define XX_ALLOCC(p,n,t)        {p = (t*) stackMemoryAlloc((n)*sizeof(t)); }
-#define XX_FREE(p)              { }
+(Not all compilers and/or architectures are happy with this, so it is
+a priority to do away with this.)
 
-#define StackMemPush(x,t) ((t*) stackMemoryPush(x,sizeof(t)))
-#define StackMemAlloc(t) ((t*) stackMemoryAlloc(sizeof(t)))
-````
-The only difference is that the latter returns the pointer and the former writes the address in
-the first argument to the macro.
+There are two instances of this type of memory:
 
-This obviously has to be sorted out and standardized to the latter form.
+- `cxMemory` - the crossreference data, which can actually expand using
+  the `cxMemoryOverflowHandler()`
+  
+- `optMemory` - which is part of the options structure that is saved,
+  copied and what not, cannot expand as the overflow handler calls
+  `fatalError()`.
+  
+  
+`cxMemoryOverflowHandler()` just throws all cxMemory away and
+allocates a new area containing a fresh Memory structure as the head
+and an empty area to allocate from.
+
+It is strange that `optMemory` is using the Memory structure, it could
+easily have been managed as a static area...
+
+## Using malloc()
+
+There is a second type of dynamic memory, of which there is only one,
+the `olcxMemory`. In fact, this is not actually an area, more like a
+normal dynamic allocation. Each area is just `malloc()`ed, but the
+size of tallied and when the maximum is reached an attempt to free
+older, "known", olcx-allocated areas is made.
+
+
