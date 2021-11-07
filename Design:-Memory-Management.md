@@ -25,10 +25,11 @@ advantage of. These are
 - `ppmMemory`
 - `mbMemory`
 
-Two special cases of static memory also exist:
+One special case of static memory also exist:
 
-- `stackMemory` - synchronous with program structure and has CodeBlock markers
-- `tmpMemory` - seems not to be an actual memory, but instead just a temporary area where filenames and other strings can be stored temporarily
+- `stackMemory` - synchronous with program structure and has CodeBlock
+markers, so there is a special `stackMemoryInit()` that initializes
+the outermost CodeBlock 
 
 These areas cannot be extended, when it overruns the program stops.
 
