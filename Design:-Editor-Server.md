@@ -86,7 +86,7 @@ and then it keeps the communication over stdin/stdout open.
 The editor part sends command line options to the server, which looks
 something like (from the read_xrefs test case):
 
-    -encoding=european -olcxpush -urldirect  "-preload" "<file>" "-olmark=0" "-olcursor=6" "<file>" -xrefrc ".c-xrefrc" -p "<project>" -user 1
+    -encoding=european -olcxpush -urldirect  "-preload" "<file>" "-olmark=0" "-olcursor=6" "<file>" -xrefrc ".c-xrefrc" -p "<project>"
     end-of-options
 
 In this case the "-olcxpush" is the operative command which results in
